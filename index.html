@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molex 实习生培训 - 点亮未来</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @keyframes beam {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .animate-beam {
+            animation: beam linear infinite;
+        }
+        .glow-text {
+            text-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+        }
+        body {
+            background-color: #020617;
+            color: #f1f5f9;
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .perspective-card {
+            perspective: 1000px;
+        }
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- 动态光束背景层 -->
+        <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+            <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600/10 blur-[120px] animate-pulse"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-orange-600/10 blur-[120px] animate-pulse delay-700"></div>
+            
+            <svg class="absolute inset-0 w-full h-full opacity-20">
+                <defs>
+                    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="transparent" />
+                        <stop offset="50%" stop-color="#22d3ee" />
+                        <stop offset="100%" stop-color="transparent" />
+                    </linearGradient>
+                </defs>
+                <line x1="-10%" y1="20%" x2="110%" y2="25%" stroke="url(#beamGrad)" stroke-width="1" class="animate-beam" style="animation-duration: 8s;"></line>
+                <line x1="-10%" y1="35%" x2="110%" y2="40%" stroke="url(#beamGrad)" stroke-width="1" class="animate-beam" style="animation-duration: 10s; animation-delay: 1s;"></line>
+                <line x1="-10%" y1="50%" x2="110%" y2="55%" stroke="url(#beamGrad)" stroke-width="1" class="animate-beam" style="animation-duration: 9s; animation-delay: 2s;"></line>
+                <line x1="-10%" y1="65%" x2="110%" y2="70%" stroke="url(#beamGrad)" stroke-width="1" class="animate-beam" style="animation-duration: 11s; animation-delay: 3s;"></line>
+            </svg>
+        </div>
+
+        <div class="relative z-10">
+            <!-- 主标题区 -->
+            <header class="pt-24 pb-16 px-6 text-center">
+                <div class="inline-block px-4 py-1 mb-6 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-sm font-medium tracking-widest uppercase">
+                    Internship Training Program
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-8 tracking-tight">
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-600 glow-text">
+                        点亮未来
+                    </span>
+                    <br />
+                    <span class="text-slate-300">连接无限可能</span>
+                </h1>
+
+                <!-- 欢迎副标题 -->
+                <div class="flex justify-center mb-8">
+                    <div class="px-6 py-2 rounded-full border border-blue-500/20 bg-blue-500/5 backdrop-blur-sm text-blue-300 text-base font-semibold tracking-[0.2em] flex items-center gap-3 animate-pulse shadow-inner shadow-blue-500/10">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-500"></span>
+                        </span>
+                        欢迎来到 Molex 大家庭
+                    </div>
+                </div>
+
+                <p class="max-w-2xl mx-auto text-slate-400 text-lg md:text-xl leading-relaxed">
+                    不只是实习，是一次从“观测者”到“发光者”的能量跃迁。
+                    加入我们，在实战中打磨你的棱镜，折射出最绚丽的才华。
+                </p>
+            </header>
+
+            <!-- 核心内容网格 -->
+            <main class="max-w-6xl mx-auto px-6 pb-20">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20" id="steps-container">
+                    <!-- 第一阶段 -->
+                    <div class="group relative perspective-card">
+                        <div class="h-full p-8 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md transition-all duration-500 hover:border-white/20 hover:bg-white/10 hover:scale-[1.02] hover:ring-1 hover:ring-cyan-500/50">
+                            <div class="inline-flex items-center justify-center p-3 rounded-2xl bg-gradient-to-br from-blue-400 to-cyan-500 mb-6 shadow-lg shadow-cyan-500/20">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-cyan-400 text-xs font-bold tracking-tighter mb-2 uppercase">Phase 1 • 第1周</div>
+                            <h3 class="text-xl font-bold mb-4 text-white group-hover:text-cyan-300">第一阶段：聚焦光 · 全景认知</h3>
+                            <p class="text-slate-400 text-sm mb-6 leading-relaxed">了解公司全景+产品拆解+安全认证+工程师思维启蒙</p>
+                            <ul class="space-y-3 text-xs text-slate-300">
+                                <li class="flex items-start"><i data-lucide="zap" class="w-3 h-3 mt-0.5 mr-2 text-orange-400 shrink-0"></i>绘光谱：了解PBM公司核心理念，拆解核心产品。</li>
+                                <li class="flex items-start"><i data-lucide="zap" class="w-3 h-3 mt-0.5 mr-2 text-orange-400 shrink-0"></i>循光路：完整走通一条产品制造动线。</li>
+                                <li class="flex items-start"><i data-lucide="zap" class="w-3 h-3 mt-0.5 mr-2 text-orange-400 shrink-0"></i>立光规：通过100%安全强制认证。</li>
+                                <li class="flex items-start"><i data-lucide="zap" class="w-3 h-3 mt-0.5 mr-2 text-orange-400 shrink-0"></i>结对子：建立导师(Mentor)结对关系。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- 第二阶段 -->
+                    <div class="group relative perspective-card">
+                        <div class="h-full p-8 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md transition-all duration-500 hover:border-white/20 hover:bg-white/10 hover:scale-[1.02] hover:ring-1 hover:ring-cyan-500/50">
+                            <div class="inline-flex items-center justify-center p-3 rounded-2xl bg-gradient-to-br from-cyan-400 to-teal-500 mb-6 shadow-lg shadow-cyan-500/20">
+                                <i data-lucide="terminal" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-cyan-400 text-xs font-bold tracking-tighter mb-2 uppercase">Phase 2 • 第2-4周</div>
+                            <h3 class="text-xl font-bold mb-4 text-white group-hover:text-cyan-300">第二阶段：传导光 · 深度实践</h3>
+                            <p class="text-slate-400 text-sm mb-6 leading-relaxed">亲手制造，深度思考，建立工程师思维。</p>
+                            <ul class="space-y-3 text-xs text-slate-300">
+                                <li class="flex items-start"><i data-lucide="zap" class="w-3 h-3 mt-0.5 mr-2 text-orange-400 shrink-0"></i>做光匠：顶岗关键工位，进行操作考核。</li>
+                                <li class="flex items-start"><i data-lucide="zap" class="w-3 h-3 mt-0.5 mr-2 text-orange-400 shrink-0"></i>思光路：探究工艺参数，统计并分析产品数据。</li>
+                                <li class="flex items-start"><i data-lucide="zap" class="w-3 h-3 mt-0.5 mr-2 text-orange-400 shrink-0"></i>辅助性任务实操演练。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- 第三阶段 -->
+                    <div class="group relative perspective-card">
+                        <div class="h-full p-8 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md transition-all duration-500 hover:border-white/20 hover:bg-white/10 hover:scale-[1.02] hover:ring-1 hover:ring-cyan-500/50">
+                            <div class="inline-flex items-center justify-center p-3 rounded-2xl bg-gradient-to-br from-orange-400 to-red-500 mb-6 shadow-lg shadow-cyan-500/20">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-cyan-400 text-xs font-bold tracking-tighter mb-2 uppercase">Phase 3 • 第5周以后</div>
+                            <h3 class="text-xl font-bold mb-4 text-white group-hover:text-cyan-300">第三阶段：点亮光 · 问题解决</h3>
+                            <p class="text-slate-400 text-sm mb-6 leading-relaxed">锻炼问题分析和解决能力，创造可见价值。</p>
+                            <ul class="space-y-3 text-xs text-slate-300">
+                                <li class="flex items-start"><i data-lucide="zap" class="w-3 h-3 mt-0.5 mr-2 text-orange-400 shrink-0"></i>观光诊：浸入式学习经典案例，观摩异常处理。</li>
+                                <li class="flex items-start"><i data-lucide="zap" class="w-3 h-3 mt-0.5 mr-2 text-orange-400 shrink-0"></i>解光题：组队承接真实改善微项目。</li>
+                                <li class="flex items-start"><i data-lucide="zap" class="w-3 h-3 mt-0.5 mr-2 text-orange-400 shrink-0"></i>期末考核与实战成果演示。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 贴心Tips板块 -->
+                <section class="mt-12 p-8 md:p-12 rounded-[2rem] border border-white/10 bg-gradient-to-br from-blue-900/20 via-slate-900/40 to-purple-900/20 backdrop-blur-xl relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
+                    <div class="flex flex-col md:flex-row items-center gap-8 relative z-10">
+                        <div class="shrink-0">
+                            <div class="w-16 h-16 rounded-full bg-cyan-500/20 flex items-center justify-center border border-cyan-500/30 group-hover:scale-110 transition-transform duration-500">
+                                <i data-lucide="lightbulb" class="w-8 h-8 text-cyan-400 animate-pulse"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1 space-y-6">
+                            <h2 class="text-2xl font-bold text-white tracking-tight flex items-center">贴心 Tips<span class="ml-3 block w-12 h-px bg-cyan-500/50"></span></h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+                                <div class="flex items-start gap-3"><i data-lucide="heart" class="text-pink-400 w-5 h-5"></i><p class="text-slate-300 text-sm">实习期有专属导师陪伴，随时答疑解惑</p></div>
+                                <div class="flex items-start gap-3"><i data-lucide="message-circle" class="text-blue-400 w-5 h-5"></i><p class="text-slate-300 text-sm">记得多和小伙伴们交流，灵感碰撞更精彩</p></div>
+                                <div class="flex items-start gap-3"><i data-lucide="sparkles" class="text-amber-400 w-5 h-5"></i><p class="text-slate-300 text-sm">好奇心驱动，不惧动手，热爱思考</p></div>
+                                <div class="flex items-start gap-3"><i data-lucide="rocket" class="text-purple-400 w-5 h-5"></i><p class="text-slate-300 text-sm">用心体验每一个环节，未来属于敢于挑战的你</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 核心价值汇总 -->
+                <div class="mt-12 p-12 rounded-[40px] bg-gradient-to-b from-white/5 to-transparent border border-white/5 relative overflow-hidden text-center lg:text-left">
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div><div class="text-3xl font-black text-white mb-2">1:1</div><div class="text-slate-500 text-xs uppercase tracking-widest">精英导师带教</div></div>
+                        <div><div class="text-3xl font-black text-white mb-2">100%</div><div class="text-slate-500 text-xs uppercase tracking-widest">真实项目实战</div></div>
+                        <div><div class="text-xl font-black text-white mb-2 mt-2">PBM 管理</div><div class="text-slate-500 text-xs uppercase tracking-widest">能力培养体系</div></div>
+                        <div><div class="text-2xl font-black text-white mb-2 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 uppercase">Self-Guided</div><div class="text-slate-500 text-xs uppercase tracking-widest">自主学习环境</div></div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- 底部资源连接枢纽 -->
+            <footer class="relative bg-black/40 border-t border-white/5 py-20 px-6 text-center overflow-hidden">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-16 bg-gradient-to-b from-cyan-500 to-transparent"></div>
+                <div class="max-w-5xl mx-auto">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4 tracking-tight text-white">资源连接枢纽</h2>
+                    <p class="text-slate-400 text-sm mb-12 italic">Connect to the Future, Light up with Knowledge</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                        <!-- PBM Link -->
+                        <a href="#" target="_blank" class="group relative p-6 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:border-cyan-500/50 hover:-translate-y-1">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400"><i data-lucide="target" class="w-5 h-5"></i></div>
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-cyan-400 transition-colors"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-white font-bold text-sm mb-1 group-hover:text-cyan-300">PBM: Principle Based Management</h3>
+                                <p class="text-slate-500 text-[10px] leading-tight">核心管理哲学与行动纲领</p>
+                            </div>
+                        </a>
+                        <!-- MLX Link -->
+                        <a href="https://kochind.sharepoint.com/sites/MLX_Molex-Zhuhai-New-Employee-Resource-Platform?CT=1759890358626&OR=OWA-NT-Mail&CID=684f836b-d750-fcc2-6235-2c7c8fdb9868" target="_blank" class="group relative p-6 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:border-cyan-500/50 hover:-translate-y-1">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400"><i data-lucide="globe" class="w-5 h-5"></i></div>
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-cyan-400 transition-colors"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-white font-bold text-sm mb-1 group-hover:text-cyan-300">自主学习平台</h3>
+                                <p class="text-slate-500 text-[10px] leading-tight">新员工资源中心与知识库</p>
+                            </div>
+                        </a>
+                        <!-- GenAI Link -->
+                        <a href="https://kochind.sharepoint.com/sites/KCC_Koch-Generative-AI/SitePages/Learn%20GenAI.aspx" target="_blank" class="group relative p-6 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:border-cyan-500/50 hover:-translate-y-1">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-cyan-400 transition-colors"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-white font-bold text-sm mb-1 group-hover:text-cyan-300">GenAI 学习枢纽</h3>
+                                <p class="text-slate-500 text-[10px] leading-tight">掌握生成式AI，赋能工作效率</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="relative inline-block mt-8">
+                        <p class="text-cyan-400 font-bold tracking-[0.2em] mb-6 uppercase">Connect the World, Light the Future</p>
+                        <button class="px-10 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-black rounded-full hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] hover:scale-105 transition-all flex items-center mx-auto group">
+                            开启发光之旅
+                            <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mt-20 text-slate-600 text-[10px] tracking-widest uppercase pb-8">
+                    © 2026 Molex珠海 • 赋能卓越，创造连接
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // 初始化 Lucide 图标
+        lucide.createIcons();
+
+        // 简单的交互：鼠标悬停卡片效果增强
+        const cards = document.querySelectorAll('.perspective-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // 原生 HTML 配合 Tailwind 的 hover 即可
+            });
+        });
+    </script>
+</body>
+</html>
